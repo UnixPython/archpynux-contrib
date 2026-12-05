@@ -1,0 +1,221 @@
+# Contributing to archpynux-community
+
+Thank you for your interest in contributing. Read this guide before opening a Pull Request.
+
+---
+
+## Table of Contents
+
+- [Prerequisites](#prerequisites)
+- [Accepted Contribution Types](#accepted-contribution-types)
+- [Contribution Process](#contribution-process)
+- [Folder Structure per Contribution](#folder-structure-per-contribution)
+- [Mandatory README.md](#mandatory-readmemd)
+- [Quality Rules](#quality-rules)
+- [Commit Convention](#commit-convention)
+- [Pull Request Review](#pull-request-review)
+
+---
+
+## Prerequisites
+
+- GitHub account
+- Basic Git knowledge
+- Read and accepted the [Code of Conduct](./CODE_OF_CONDUCT.md)
+
+---
+
+## Accepted Contribution Types
+
+| Category   | Folder       | What goes here                              |
+|------------|--------------|---------------------------------------------|
+| Scripts    | `scripts/`   | System automation, shell/Python scripts     |
+| Tools      | `tools/`     | CLI or GUI utilities                        |
+| Configs    | `configs/`   | Dotfiles, application configurations        |
+| Packages   | `packages/`  | PKGBUILDs, packaging files                  |
+| Themes     | `themes/`    | Themes, icons, wallpapers                   |
+| Community  | `community/` | Miscellaneous projects and experiments      |
+
+---
+
+## Contribution Process
+
+### 1. Fork and clone
+
+```bash
+git clone https://github.com/<your-username>/archpynux-community.git
+cd archpynux-community
+```
+
+### 2. Create a descriptive branch
+
+```bash
+git checkout -b type/your-contribution-name
+
+# Examples:
+# git checkout -b script/system-backup
+# git checkout -b theme/dark-gruvbox
+# git checkout -b tool/wifi-manager
+```
+
+### 3. Place your contribution in the correct folder
+
+Each contribution must live in its own subfolder inside the right category:
+
+```
+scripts/
+└── system-backup/
+    ├── README.md        ← required
+    ├── backup.py
+    └── config.example.toml
+```
+
+### 4. Commit your changes
+
+```bash
+git add .
+git commit -m "feat(scripts): add system backup script"
+git push origin type/your-contribution-name
+```
+
+### 5. Open a Pull Request
+
+- Go to your fork on GitHub
+- Click **Compare & pull request**
+- Fill in the PR template completely
+- Wait for review
+
+---
+
+## Folder Structure per Contribution
+
+Every contribution must follow this structure:
+
+```
+<category>/
+└── <your-contribution-name>/
+    ├── README.md           ← mandatory (see template below)
+    ├── <main-file>
+    └── <other-files>
+```
+
+Do not dump files directly in the category root. Each contribution gets its own subfolder.
+
+---
+
+## Mandatory README.md
+
+Every contribution **must** include a `README.md` with at least the following sections:
+
+```markdown
+# Contribution Name
+
+**Author:** your-username  
+**Version:** 1.0.0  
+**License:** GPL-3.0  
+**Tested on:** archpynux x.x  
+
+## Description
+
+What this does and why it exists.
+
+## Requirements
+
+List all dependencies required to run this.
+
+## Installation
+
+Step-by-step instructions to install or set it up.
+
+## Usage
+
+```bash
+# Example command or usage
+```
+
+## Notes
+
+Any additional information, limitations or known issues.
+```
+
+---
+
+## Quality Rules
+
+- **No credentials or tokens** anywhere in the code or config files
+- **No personal data** — no absolute personal paths, emails, or passwords
+- Must work on archpynux without undocumented extra steps
+- All external dependencies must be listed in the `README.md`
+- Scripts must have a header comment with author, version and description
+- Do not modify files outside your contribution's subfolder
+
+### Script header example
+
+```python
+#!/usr/bin/env python3
+"""
+Description: Brief description of what the script does.
+Author:      your-username
+Version:     1.0.0
+License:     GPL-3.0
+"""
+```
+
+```bash
+#!/usr/bin/env bash
+# Description: Brief description of what the script does.
+# Author:      your-username
+# Version:     1.0.0
+# License:     GPL-3.0
+```
+
+---
+
+## Commit Convention
+
+Use the following format for all commits:
+
+```
+type(scope): short description
+```
+
+| Type       | When to use                              |
+|------------|------------------------------------------|
+| `feat`     | New contribution or feature              |
+| `fix`      | Bug fix in an existing contribution      |
+| `docs`     | Documentation changes only               |
+| `refactor` | Code restructure with no behavior change |
+| `style`    | Formatting, whitespace, naming           |
+| `chore`    | Maintenance tasks                        |
+
+**Examples:**
+
+```bash
+feat(scripts): add wifi reconnect script
+fix(tools): correct path in wifi-manager
+docs(themes): update dark-gruvbox README
+```
+
+---
+
+## Pull Request Review
+
+A maintainer will review your PR. They may request changes before merging.
+
+- Requested changes are **technical feedback**, not personal criticism
+- Address all review comments before requesting a re-review
+- Do not force-push to your PR branch after review starts unless asked
+- PRs with no activity for 30 days may be closed without merging
+
+---
+
+## Reporting Issues
+
+Found a bug in an existing contribution or want to propose something new?
+
+- Open an [Issue](../../issues) with a clear title and description
+- Use [Discussions](../../discussions) for ideas, questions or general conversation
+
+---
+
+*By contributing, you agree that your work will be distributed under the [GPL-3.0 License](./LICENSE).*
