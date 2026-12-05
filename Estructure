@@ -1,0 +1,7 @@
+archpynux-community/
+├── scripts/      # Scripts 
+├── tools/        # Tools and utilities
+├── configs/      # Dotfiles and configurations
+├── packages/     # PKGBUILDs 
+├── themes/       # Themes, icons, personality
+└── community/    # Others Proyects
